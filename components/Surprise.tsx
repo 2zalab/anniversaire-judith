@@ -211,6 +211,21 @@ export default function Surprise() {
         </div>
       </section>
 
+      {/* VIDÉO */}
+      <section className="video-section reveal-on-scroll">
+        <h2 className="section-title">Ta vidéo souvenir</h2>
+        <video
+          className="video-player"
+          src="/video/joyeux-anniversaire-judith.mp4"
+          poster="/video/poster.jpg"
+          controls
+          playsInline
+          preload="none"
+          onPlay={() => { stopSong.current?.(); stopSong.current = null; setPlaying(false); }}
+        />
+        <a className="btn-ghost" href="/video/joyeux-anniversaire-judith.mp4" download>Télécharger la vidéo ⬇️</a>
+      </section>
+
       {/* GÂTEAU */}
       <section className="cake-section reveal-on-scroll">
         <h2 className="section-title">Fais un vœu…</h2>

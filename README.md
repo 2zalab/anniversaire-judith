@@ -19,3 +19,12 @@ npm run dev
 3. Cliquer sur **Deploy**, puis envoyer le lien à Judith ✨
 
 Les photos sont dans `public/images/`, le texte du vœu dans `components/Surprise.tsx`.
+
+## 🎬 La vidéo
+`public/video/joyeux-anniversaire-judith.mp4` (54 s, 1080×1920, format statut/WhatsApp) est intégrée au site.
+Pour la régénérer (dossier `video/`) : la musique est composée par `music.py` (piano + boîte à musique),
+les animations sont dans `scene.html`, et `render.js` capture chaque image avec Playwright puis assemble avec ffmpeg :
+```bash
+python3 video/music.py musique.wav
+node video/render.js musique.wav public/video/joyeux-anniversaire-judith.mp4
+```

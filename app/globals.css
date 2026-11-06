@@ -193,6 +193,12 @@ img { display: block; max-width: 100%; height: auto; }
 .polaroid img { border-radius: 3px; }
 .polaroid__caption { display: block; padding: 14px 6px 16px; font-family: var(--font-script); font-size: 1.7rem; color: var(--burgundy); text-align: center; }
 
+/* Vidéo */
+.video-section { padding: 40px 16px 60px; display: flex; flex-direction: column; align-items: center; }
+.video-player { width: min(380px, 100%); aspect-ratio: 9 / 16; border-radius: 22px; background: #000; border: 3px solid var(--gold);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 50px rgba(232, 184, 74, .25); }
+.video-section .btn-ghost { text-decoration: none; }
+
 /* Gâteau */
 .cake-section { padding: 40px 16px 80px; text-align: center; display: flex; flex-direction: column; align-items: center; }
 .cake-section .section-title { margin-bottom: 8px; }

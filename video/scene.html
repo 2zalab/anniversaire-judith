@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Vidéo Judith</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@700;900&display=block" rel="stylesheet">
+<style>
+  :root { --gold:#e8b84a; --gold-l:#f7d774; --bord:#8b1e3f; --navy:#0b1230; --cream:#fff8ec; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:#060a1c; }
+  body { font-family:Lora, serif; color:var(--cream); position:relative;
+    background:radial-gradient(ellipse at 30% 0%, #2a3474 0%, var(--navy) 45%, #050817 100%); }
+  .script { font-family:"Great Vibes", cursive; font-weight:400; }
+  .gold { background:linear-gradient(100deg,#b8862b 0%,var(--gold-l) 30%,#fff6d6 50%,var(--gold) 70%,#b8862b 100%);
+    background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:shimmer 4s linear infinite; }
+  @keyframes shimmer { to { background-position:200% center; } }
+
+  /* ── Scènes : .scene = fondu sortant, .scene > .in = fondu entrant ── */
+  .scene { position:absolute; inset:0; animation:fadeOut .8s ease-in var(--out) both; }
+  .scene > .in { position:absolute; inset:0; animation:fadeIn .9s ease-out var(--in) both; }
+  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+  @keyframes fadeOut { from { opacity:1; } to { opacity:0; } }
+  .center { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+
+  .pop { animation:popIn 1.1s cubic-bezier(.2,1.5,.4,1) var(--d) both; }
+  @keyframes popIn { from { opacity:0; transform:scale(.4) translateY(40px); } to { opacity:1; transform:none; } }
+  .rise { animation:riseIn 1.2s ease-out var(--d) both; }
+  @keyframes riseIn { from { opacity:0; transform:translateY(50px); filter:blur(8px); } to { opacity:1; transform:none; filter:none; } }
+
+  /* étoiles et paillettes */
+  #sky { position:absolute; inset:0; overflow:hidden; }
+  .star { position:absolute; border-radius:50%; background:#fff; box-shadow:0 0 8px #fff; animation:twinkle ease-in-out infinite; opacity:.2; }
+  @keyframes twinkle { 50% { opacity:1; transform:scale(1.5); } }
+  .glitter { position:absolute; top:-30px; border-radius:50%; background:radial-gradient(circle, var(--gold-l), rgba(232,184,74,0) 70%); animation:fall linear infinite; }
+  @keyframes fall { 0% { transform:translate(0,-30px); } 50% { transform:translate(40px,980px); } 100% { transform:translate(-30px,1990px); } }
+  .confetti { position:absolute; top:-40px; width:16px; height:26px; border-radius:3px; animation:confetti linear both; }
+  @keyframes confetti { from { transform:translate(0,-40px) rotate(0) rotateY(0); } to { transform:translate(var(--dx),2000px) rotate(720deg) rotateY(1080deg); } }
+
+  /* ── Scène 1 : intro + cadeau ── */
+  .kicker { letter-spacing:.4em; text-transform:uppercase; color:var(--gold); font-size:40px; }
+  .s1-line { font-style:italic; font-size:56px; color:#d9cdb9; margin-top:60px; }
+  .s1-name { font-size:300px; line-height:1.15; padding:0 .15em .1em .45em; }
+  .gift { position:relative; width:340px; height:300px; margin-top:80px; }
+  .gift .box { position:absolute; bottom:0; left:20px; width:300px; height:220px; border-radius:14px;
+    background:linear-gradient(135deg,#a8264d,var(--bord) 55%,#5e1029); box-shadow:0 30px 60px rgba(0,0,0,.5); }
+  .gift .box::before { content:""; position:absolute; left:50%; top:0; bottom:0; width:46px; margin-left:-23px; background:linear-gradient(90deg,#c9932f,var(--gold-l),#c9932f); }
+  .gift .lid { position:absolute; top:40px; left:0; width:340px; height:70px; border-radius:12px;
+    background:linear-gradient(135deg,#b8325c,var(--bord)); box-shadow:0 8px 20px rgba(0,0,0,.4);
+    animation:lidOff 1.2s cubic-bezier(.5,-0.4,.5,1) 6.6s both; }
+  .gift .lid::before { content:""; position:absolute; left:50%; top:0; bottom:0; width:50px; margin-left:-25px; background:linear-gradient(90deg,#c9932f,var(--gold-l),#c9932f); }
+  .gift .bow { position:absolute; top:-46px; left:50%; width:140px; height:60px; margin-left:-70px; }
+  .gift .bow::before, .gift .bow::after { content:""; position:absolute; top:0; width:64px; height:56px; border:14px solid var(--gold-l); border-radius:50% 50% 10% 50%; }
+  .gift .bow::before { left:0; transform:rotate(-20deg); } .gift .bow::after { right:0; transform:scaleX(-1) rotate(-20deg); }
+  .gift { animation:popIn 1s cubic-bezier(.2,1.5,.4,1) 4.2s both, wobble .5s ease-in-out 5.4s 2; }
+  @keyframes wobble { 25% { transform:rotate(-6deg); } 75% { transform:rotate(6deg); } }
+  @keyframes lidOff { to { transform:translate(260px,-900px) rotate(70deg); opacity:0; } }
+  .flash { position:absolute; inset:0; background:radial-gradient(circle at 50% 70%, #fff8de 0%, rgba(247,215,116,.8) 30%, transparent 75%); animation:flash 1.6s ease-out 7.1s both; opacity:0; }
+  @keyframes flash { 0% { opacity:0; } 20% { opacity:1; } 100% { opacity:0; } }
+
+  /* ── Scène 2 : titre ── */
+  .crown { font-size:130px; animation:popIn 1s cubic-bezier(.2,1.5,.4,1) 8.4s both, bob 3s ease-in-out 9.4s infinite; }
+  @keyframes bob { 50% { transform:translateY(-20px) rotate(4deg); } }
+  .s2-happy { font-size:150px; line-height:1.1; color:var(--cream); text-shadow:0 6px 30px rgba(0,0,0,.5); }
+  .s2-name { font-size:330px; line-height:1.15; padding:0 .15em .12em .45em; margin-top:-20px; }
+  .pill { margin-top:30px; padding:22px 50px; border-radius:999px; font:700 46px "Playfair Display", serif; color:#3a1220;
+    background:linear-gradient(90deg,#f3d88a,#fff1c9,#f3d88a); box-shadow:0 10px 40px rgba(232,184,74,.4); }
+  .balloon { position:absolute; width:150px; height:185px; border-radius:50% 50% 47% 47%; animation:balloon linear both; }
+  .balloon::after { content:""; position:absolute; top:100%; left:50%; width:2px; height:200px; background:rgba(255,255,255,.45); }
+  .bg-gold { background:radial-gradient(circle at 30% 28%,#fff3c4,var(--gold) 45%,#9c6d16); }
+  .bg-bord { background:radial-gradient(circle at 30% 28%,#ff9bb7,var(--bord) 50%,#4a0a1f); }
+  @keyframes balloon { from { transform:translate(0,2200px) rotate(-6deg); } to { transform:translate(var(--dx),-500px) rotate(8deg); } }
+
+  /* ── Scène 3 : photos ── */
+  .slide { position:absolute; inset:0; overflow:hidden; }
+  .slide .bg { position:absolute; inset:-80px; background-size:cover; background-position:center; filter:blur(40px) brightness(.45) saturate(1.2); }
+  .slide .frame { position:absolute; left:50%; top:46%; background:var(--cream); padding:22px 22px 0; border-radius:10px;
+    box-shadow:0 40px 100px rgba(0,0,0,.6); animation:kb var(--len) linear var(--in) both; }
+  .slide .frame img { display:block; border-radius:4px; }
+  .slide .cap { display:block; text-align:center; padding:22px 0 30px; font:400 74px "Great Vibes", cursive; color:var(--bord); }
+  @keyframes kb { from { transform:translate(-50%,-50%) rotate(var(--r0)) scale(1); } to { transform:translate(-50%,-50%) rotate(var(--r1)) scale(1.08); } }
+  .tall img { width:860px; height:auto; } .wide img { width:960px; height:auto; }
+
+  /* ── Scène 4 : vœu ── */
+  .wish-bg { position:absolute; inset:-80px; background:url(../public/images/judith-tailleur.webp) center 20%/cover; filter:blur(30px) brightness(.35); animation:slowzoom 20s linear 27s both; }
+  @keyframes slowzoom { from { transform:scale(1); } to { transform:scale(1.15); } }
+  .card { width:960px; padding:80px 50px 70px; border-radius:36px; color:#3a2a20; text-align:center;
+    background:linear-gradient(160deg,#fffaf0,#f6e8cc); box-shadow:0 40px 120px rgba(0,0,0,.6), inset 0 0 0 3px rgba(232,184,74,.7), inset 0 0 0 18px #fffaf0, inset 0 0 0 20px rgba(232,184,74,.5); }
+  .card h2 { font:400 120px "Great Vibes", cursive; color:var(--bord); line-height:1; margin-bottom:40px; }
+  .card p { font-size:43px; line-height:1.55; margin-bottom:34px; }
+  .card em { color:var(--bord); font-weight:600; }
+  .sign-small { font-style:italic; font-size:56px; color:#d9cdb9; }
+  .sign { white-space:nowrap; font-size:180px; line-height:1.2; padding:0 .2em .1em .4em; clip-path:inset(0 100% 0 0); animation:write 2.4s ease-in-out 44s both; }
+  @keyframes write { to { clip-path:inset(0 -10% 0 0); } }
+  .heart { position:absolute; bottom:-120px; font-size:80px; animation:heart linear both; }
+  @keyframes heart { from { transform:translate(0,0) scale(.6); opacity:0; } 15% { opacity:1; } to { transform:translate(var(--dx),-2100px) scale(1.2); opacity:.2; } }
+
+  /* ── Scène 5 : gâteau ── */
+  .portrait { width:520px; height:520px; border-radius:50%; overflow:hidden; border:10px solid var(--gold);
+    box-shadow:0 0 0 14px rgba(232,184,74,.2), 0 30px 80px rgba(0,0,0,.6); }
+  .portrait img { width:100%; height:100%; object-fit:cover; object-position:52% 12%; transform:scale(2.2); transform-origin:52% 14%; }
+  .cake { position:relative; width:480px; padding-top:150px; margin-top:70px; }
+  .candles { position:absolute; top:0; left:0; right:0; display:flex; justify-content:center; gap:70px; }
+  .candle { position:relative; top:56px; width:26px; height:100px; border-radius:6px; background:repeating-linear-gradient(45deg,#fff 0 12px,var(--bord) 12px 24px); }
+  .flame { position:absolute; left:50%; bottom:100%; width:34px; height:56px; margin:0 0 8px -17px; border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+    background:radial-gradient(circle at 50% 70%,#fff 10%,#ffd34d 40%,#ff7b1a 75%,transparent 80%); box-shadow:0 0 40px 14px rgba(255,190,70,.55);
+    transform-origin:50% 100%; animation:flicker .22s ease-in-out infinite alternate; }
+  @keyframes flicker { from { transform:rotate(-4deg) scaleY(1); } to { transform:rotate(4deg) scaleY(1.12); } }
+  .tier { margin:0 auto; border-radius:22px 22px 10px 10px; position:relative; }
+  .tier.top { width:340px; height:130px; background:linear-gradient(#fff1c9,#f3d88a); }
+  .tier.bot { width:460px; height:170px; background:linear-gradient(var(--bord),#5e1029); }
+  .tier::before { content:""; position:absolute; inset:0 0 auto 0; height:44px; border-radius:22px 22px 0 0;
+    background:radial-gradient(circle at 20px 24px,#fff 20px,transparent 21px) 0 0/56px 44px repeat-x, linear-gradient(#fff,#fff) 0 0/100% 20px no-repeat; }
+  .tier.bot::before { background:radial-gradient(circle at 20px 24px,var(--gold-l) 20px,transparent 21px) 0 0/56px 44px repeat-x, linear-gradient(var(--gold-l),var(--gold-l)) 0 0/100% 20px no-repeat; }
+  .plate { width:540px; height:28px; margin:0 0 0 -30px; border-radius:50%; background:linear-gradient(#eee,#999); box-shadow:0 20px 40px rgba(0,0,0,.5); }
+  .end-title { font-size:130px; line-height:1.15; padding:0 .2em .1em .4em; }
+  .end-sub { font-size:46px; color:#d9cdb9; margin-top:20px; }
+  #balloons, #hearts { position:absolute; inset:0; overflow:hidden; }
+  .s2-name, .s2-happy, .pill, .crown { position:relative; z-index:1; }
+  .blackout { position:absolute; inset:0; background:#000; opacity:0; animation:fadeIn 1.6s ease-in 52.4s both; }
+</style>
+</head>
+<body>
+<div id="sky"></div>
+
+<!-- SCÈNE 1 · 0 → 8 s -->
+<section class="scene" style="--in:0s; --out:7.6s"><div class="in center">
+  <p class="kicker rise" style="--d:.6s">7 novembre 2026</p>
+  <p class="s1-line rise" style="--d:1.6s">Une petite surprise pour</p>
+  <h1 class="s1-name script gold pop" style="--d:2.6s">Judith</h1>
+  <div class="gift"><div class="box"></div><div class="lid"><div class="bow"></div></div></div>
+</div></section>
+<div class="flash"></div>
+
+<!-- SCÈNE 2 · 8 → 13.6 s -->
+<section class="scene" style="--in:8s; --out:13.2s"><div class="in center">
+  <div id="balloons"></div>
+  <div class="crown">👑</div>
+  <p class="s2-happy script rise" style="--d:8.6s">Joyeux<br>Anniversaire</p>
+  <h1 class="s2-name script gold pop" style="--d:9.6s">Judith</h1>
+  <div class="pill pop" style="--d:10.8s">📅 Samedi 7 novembre 2026</div>
+</div></section>
+
+<!-- SCÈNE 3 · photos 13.4 → 27.8 s (générées par le script) -->
+<div id="slides"></div>
+
+<!-- SCÈNE 4 · vœu 27.6 → 43.4 s -->
+<section class="scene" style="--in:27.6s; --out:43s"><div class="in center">
+  <div class="wish-bg"></div>
+  <div class="card pop" style="--d:28s">
+    <h2>Chère Judith,</h2>
+    <p class="rise" style="--d:29.6s">Que cette nouvelle année t'apporte<br><em>une santé de fer</em> et <em>une joie qui déborde</em>.</p>
+    <p class="rise" style="--d:32.6s">Que tes rêves, tes projets et ton avenir<br>prennent vie, un à un,<br>avec <em>la réussite</em> dans tout ce que tu entreprends.</p>
+    <p class="rise" style="--d:36.2s">Et que Dieu te comble<br>de Ses plus belles <em>bénédictions</em>.</p>
+    <p class="rise" style="--d:39.4s; margin:0">Merci d'être cette amie si spéciale.<br>Continue de briller ✨</p>
+  </div>
+</div></section>
+
+<!-- SCÈNE 4b · signature 43.2 → 47.4 s -->
+<section class="scene" style="--in:43.2s; --out:47s"><div class="in center">
+  <p class="sign-small rise" style="--d:43.4s">Avec toute mon amitié,</p>
+  <p class="sign script gold">Touza Isaac</p>
+  <div id="hearts"></div>
+</div></section>
+
+<!-- SCÈNE 5 · gâteau 47.2 → 54 s -->
+<section class="scene" style="--in:47.2s; --out:60s"><div class="in center">
+  <div class="portrait pop" style="--d:47.4s"><img src="../public/images/judith-robe.webp" alt=""></div>
+  <div class="cake pop" style="--d:48.2s">
+    <div class="candles"><span class="candle"><span class="flame"></span></span><span class="candle"><span class="flame"></span></span><span class="candle"><span class="flame"></span></span></div>
+    <div class="tier top"></div><div class="tier bot"></div><div class="plate"></div>
+  </div>
+  <h2 class="end-title script gold rise" style="--d:49s">Joyeux anniversaire<br>Judith !</h2>
+  <p class="end-sub rise" style="--d:50s">— Touza Isaac · 7.11.2026</p>
+</div></section>
+<div class="blackout"></div>
+
+<script>
+  // aléatoire déterministe pour que chaque rendu soit identique
+  let seed = 20261107;
+  const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const el = (tag, cls, css, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; for (const [k, v] of Object.entries(css)) k.startsWith('--') ? e.style.setProperty(k, v) : (e.style[k] = v); parent.appendChild(e); return e; };
+  const sky = document.getElementById('sky');
+  for (let i = 0; i < 110; i++) { const s = 2 + rnd() * 5; el('span', 'star', { left: rnd()*100+'%', top: rnd()*100+'%', width: s+'px', height: s+'px', animationDuration: 2+rnd()*3+'s', animationDelay: -rnd()*5+'s' }, sky); }
+  for (let i = 0; i < 36; i++) { const s = 8 + rnd() * 14; el('span', 'glitter', { left: rnd()*100+'%', width: s+'px', height: s+'px', animationDuration: 10+rnd()*10+'s', animationDelay: -rnd()*20+'s' }, sky); }
+
+  const COLORS = ['#f7d774', '#e8b84a', '#fff3c4', '#8b1e3f', '#ffffff', '#c0405f'];
+  const burst = (t, n, spread) => { for (let i = 0; i < n; i++) el('span', 'confetti', { left: rnd()*100+'%', background: COLORS[i % COLORS.length], width: 10+rnd()*12+'px', height: 16+rnd()*16+'px', animationDuration: 3+rnd()*3+'s', animationDelay: t + rnd()*spread + 's', '--dx': (rnd()-.5)*400+'px', opacity: .95 }, document.body); };
+  burst(7.2, 140, 2.5);   // ouverture du cadeau
+  burst(9.6, 60, 3);      // titre
+  burst(48.8, 160, 3);    // gâteau
+
+  const bl = document.getElementById('balloons');
+  for (let i = 0; i < 8; i++) el('span', 'balloon ' + (i % 2 ? 'bg-bord' : 'bg-gold'), { left: (i % 2 ? 76 + rnd()*12 : rnd()*12) + '%', animationDuration: 5+rnd()*2.5+'s', animationDelay: 8.4 + rnd()*2 + 's', '--dx': (rnd()-.5)*200+'px', transform: 'translateY(2200px)' }, bl);
+
+  const hs = document.getElementById('hearts');
+  for (let i = 0; i < 18; i++) { const h = el('span', 'heart', { left: rnd()*95+'%', animationDuration: 4+rnd()*2+'s', animationDelay: 43.4 + rnd()*3 + 's', '--dx': (rnd()-.5)*200+'px', fontSize: 50+rnd()*60+'px' }, hs); h.textContent = ['💛','❤️','✨','💖'][i % 4]; }
+
+  // diaporama
+  const PH = [
+    ['judith-robe.webp', 'wide', 'Élégance & douceur'],
+    ['judith-eglise.webp', 'wide', 'Un cœur rempli de foi'],
+    ['judith-tailleur.webp', 'tall', 'La classe, tout simplement'],
+    ['poster-fr.webp', 'tall', 'Une reine en bleu nuit 👑'],
+    ['poster-en.webp', 'tall', 'Happy Birthday Judith !'],
+  ];
+  const START = 13.4, LEN = 2.9, slides = document.getElementById('slides');
+  PH.forEach(([src, kind, cap], i) => {
+    const tin = START + i * LEN, tout = tin + LEN;
+    const sc = el('section', 'scene', { '--in': tin + 's', '--out': tout + 's' }, slides);
+    const inn = el('div', 'in', {}, sc);
+    const sl = el('div', 'slide', {}, inn);
+    el('div', 'bg', { backgroundImage: `url(../public/images/${src})` }, sl);
+    const r0 = (i % 2 ? 2.5 : -2.5);
+    const fr = el('div', 'frame ' + kind, { '--len': LEN + 1.6 + 's', '--in': tin + 's', '--r0': r0 + 'deg', '--r1': -r0 / 2 + 'deg' }, sl);
+    el('img', '', {}, fr).src = `../public/images/${src}`;
+    el('span', 'cap', {}, fr).textContent = cap;
+  });
+
+  // contrôle du temps pour le rendu image par image
+  window.seek = (t) => { for (const a of document.getAnimations()) { a.pause(); a.currentTime = t * 1000; } };
+  window.ready = Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(() => {}))]).then(() => document.fonts.ready);
+</script>
+</body>
+</html>
